@@ -1,14 +1,3 @@
-"""
-cnn_features.py
----------------
-Uses a frozen, pre-trained MobileNetV3-Small to extract a 576-dimensional 
-feature vector from an image. 
-
-CRITICAL FIX: We apply a native-resolution CenterCrop. Default ImageNet 
-transforms downscale the image to 256x256, which acts as a low-pass filter 
-and destroys the fine subpixel/moiré patterns we are trying to detect.
-"""
-
 import torch
 from torchvision.models import mobilenet_v3_small, MobileNet_V3_Small_Weights
 from torchvision import transforms

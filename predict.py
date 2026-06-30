@@ -1,19 +1,3 @@
-"""
-predict.py
-----------
-Usage:
-    python predict.py some_image.jpg
-    python predict.py some_image.jpg --benchmark   # also prints per-image latency (ms)
-
-Prints ONE number from 0 to 1:
-    0 = real photo,  1 = photo of a screen (recapture / fraud)
-
-This script auto-detects, via model_meta.pkl (written by train_cnn.py),
-whether the saved model was trained on manual-only features (14 dims, no
-CNN -- faster) or fused features (576 CNN + 14 manual). If model_meta.pkl
-is missing, it assumes fused mode for backward compatibility.
-"""
-
 import os
 import pickle
 import sys

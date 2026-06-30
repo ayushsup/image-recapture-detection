@@ -1,35 +1,3 @@
-"""
-train_cnn.py
-------------
-FEATURE FUSION: Combines 14 hand-crafted image processing features
-with 576 MobileNetV3 CNN embeddings.
-
-WHY THIS VERSION IS DIFFERENT:
-The previous SelectKBest(f_classif) version actually made things WORSE
-(93.1% vs the original 93.95%), because univariate feature selection picks
-columns independently by correlation with the label -- on 139 samples with
-576 noisy CNN dims, that's a coin flip about which redundant CNN columns
-get kept, and it can throw away your physically-meaningful manual features
-in favor of noise. Two changes here:
-
-  1. Manual features (14 dims, hand-engineered, low-dimensional) are NEVER
-     selected away -- they always go into the model untouched.
-  2. The CNN block (576 dims) is compressed with PCA instead, which finds
-     the directions of maximum *variance* across the whole 576-dim block
-     (not picked per-column against the label), so it's less prone to
-     overfitting validation noise on a small sample.
-  3. We sweep PCA component counts, and ALSO keep your original
-     "no reduction, raw 590-dim, C=1.0" config as one of the candidates,
-     so we can never silently regress below your 93.95% baseline.
-  4. We still compare against manual-only, since it's cheaper/faster, but
-     don't force a reduction strategy on it (it's already low-dim).
-
-This still won't fix a fundamental data-quantity ceiling -- with ~139
-images, expect the printed CV number to genuinely vary by a few points
-between reruns. Run find_bad_photos.py after this to check for label noise,
-which is usually the next biggest lever once model search plateaus.
-"""
-
 import glob
 import os
 import pickle

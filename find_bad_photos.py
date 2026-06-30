@@ -1,18 +1,3 @@
-"""
-find_bad_photos.py
--------------------
-Runs cross_val_predict with the SAME model family as the winning fused
-config in train_cnn.py (PCA-compressed CNN block + raw manual features +
-L2 logistic regression), and prints every image whose out-of-fold
-prediction disagrees with its label.
-
-On a small dataset (~139 images), a handful of mislabeled or genuinely
-ambiguous photos (blurry "real" shots, a "screen" photo taken at an angle
-that looks unusually natural, etc.) can cap your CV accuracy more than any
-model tuning will. Run this after train_cnn.py and manually open the
-flagged images.
-"""
-
 import glob
 import os
 import numpy as np

@@ -1,22 +1,3 @@
-"""
-model_utils.py
----------------
-Shared transformer classes used by both train_cnn.py and predict.py /
-find_bad_photos.py.
-
-IMPORTANT: this class must live in its own importable module (not be
-defined inline inside a script run as `python train_cnn.py`). If it were
-defined in train_cnn.py and you ran that file directly, Python would record
-its location as `__main__`, and any OTHER script unpickling the saved model
-(like predict.py, which has its own different `__main__`) would fail with:
-
-    AttributeError: Can't get attribute 'CNNBlockPCA' on <module '__main__'>
-
-Importing it from a real module name (model_utils) fixes that, since the
-pickle then references `model_utils.CNNBlockPCA`, which exists no matter
-which script is the entry point.
-"""
-
 import numpy as np
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.preprocessing import StandardScaler
