@@ -1,6 +1,7 @@
 # Spot the Fake Photo
 
-**Winner:** fused model `PCA50+manual_LogReg_C1.0` with **Accuracy 96.25%**,
+**Winner:** fused model `PCA50+manual_LogReg_C1.0` with **Accuracy 96.25%** -
+
 beating the manual-only baseline `Manual_RandForest` at **87.71%**. Final train
 accuracy for the winner was **1.0000**.
 
