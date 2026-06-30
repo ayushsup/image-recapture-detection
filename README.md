@@ -1,7 +1,12 @@
 # Spot the Fake Photo
 
-**Accuracy: 95.4% (5-fold × 5-repeat cross-validated)** on 139 self-collected
-photos. See `NOTE.md` for full approach, latency, and cost breakdown.
+**Winner:** fused model `PCA50+manual_LogReg_C1.0` with **Accuracy 96.25%**,
+beating the manual-only baseline `Manual_RandForest` at **87.71%**. Final train
+accuracy for the winner was **1.0000**.
+
+The trained model is saved to `cnn_model.pkl` and its metadata to
+`model_meta.pkl`. See `NOTE.md` for the full approach, latency, and cost
+breakdown.
 
 Classifies an image as a **real photo** (0) or a **photo of a screen /
 recapture** (1).

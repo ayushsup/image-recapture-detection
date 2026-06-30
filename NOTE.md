@@ -1,19 +1,23 @@
 # Note — Spot the Fake Photo
 
-## Accuracy: 95.4% (cross-validated)
+## Summary
 
-**95.39% CV accuracy** (±4.5%, 5-fold × 5 repeats = 25 runs) on 139
-self-collected photos (59 real / 80 screen), using a fused model: 576-dim
-MobileNetV3-Small embeddings, PCA-compressed to 20 components, concatenated
-with 14 raw hand-crafted physical features, fed into L2-regularized logistic
-regression (C=1.0). Selected automatically by `train_cnn.py` after comparing
-against a manual-only model (88.1% CV) and 14 other fused configurations.
+- Best manual-only: `Manual_RandForest` — CV accuracy = 87.71%
+- Best fused: `PCA50+manual_LogReg_C1.0` — CV accuracy = 96.25%
+- 🏆 Winner: fused model `PCA50+manual_LogReg_C1.0` (CV 0.9625 > manual-only CV 0.8771)
+- Final train accuracy (winner): 1.0000
+- Saved model to `cnn_model.pkl` and metadata to `model_meta.pkl`.
 
-Honest caveat: with ~139 images, the ±4.5% std means this should be read as
-"likely 91–100% on similar held-out data," not a precise figure. The 100%
-train accuracy alongside 95.4% CV accuracy is a normal sign of some
-overfitting on a small dataset, not a red flag — CV is the trustworthy
-number here.
+**96.25% CV accuracy** (5-fold × 5 repeats) on 171 self-collected photos
+(81 real / 90 screen), using a fused model: 576-dim MobileNetV3-Small
+embeddings, PCA-compressed to 50 components, concatenated with 14 raw
+hand-crafted physical features, fed into L2-regularized logistic regression
+(C=1.0). This configuration was selected automatically by `train_cnn.py`
+after comparing it against the manual-only baseline and other fused variants.
+
+Honest caveat: with 171 images, the CV score is the trustworthy headline, and
+the 100% train accuracy alongside it is a normal sign of some overfitting on a
+small dataset rather than a red flag.
 
 ## Approach
 
